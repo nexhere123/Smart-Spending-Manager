@@ -37,7 +37,7 @@ QR data is untrusted input; it identifies a sandbox recipient but never establis
 
 ## Project modules
 
-- `src/finance.mjs`: implemented pure forecast and guardian calculations.
+- `packages/finance-core/src/finance.mjs`: implemented pure forecast and guardian calculations.
 - Future web layer: accessible, responsive screens and account onboarding.
 - Future services: auth, wallet/ledger, allowance, QR, vault, automation, collaboration, merchant, audit.
 - Future persistence: reviewed schema and migrations.

@@ -26,7 +26,7 @@ Traditional expense tracking is often retrospective. A student or salaried user 
 
 ## Repository status
 
-Initial foundation — **not a complete website yet**. This commit includes planning documents, the first deterministic money-management functions, tests, and continuous integration. The database, authentication, UI, and simulated transaction service are future implementation work.
+Initial foundation — **not a complete website yet**. The repository has separate frontend, backend, and shared finance-core areas. It includes planning documents, deterministic money-management functions, tests, and continuous integration. The database, authentication, UI, and simulated transaction service are future implementation work.
 
 ## Quick start
 
@@ -43,7 +43,7 @@ There are no third-party runtime dependencies for this initial foundation.
 ### Example
 
 ```javascript
-import { evaluatePurchase } from "./src/finance.mjs";
+import { evaluatePurchase } from "./packages/finance-core/src/finance.mjs";
 
 const result = evaluatePurchase({
   balance: 150000,          // ₹1,500.00; amounts in integer paise
@@ -62,12 +62,22 @@ The result is a planning estimate, not a guarantee of affordability. Later featu
 
 ## Project documentation
 
-- [Software requirements and acceptance criteria](docs/SRS.md)
-- [Architecture and boundaries](docs/ARCHITECTURE.md)
+- [Software requirements and acceptance criteria](docs/requirements/SRS.md)
+- [Architecture and boundaries](docs/architecture/ARCHITECTURE.md)
 - [Database relationships and invariants](database/DESIGN.md)
 - [Development roadmap](docs/ROADMAP.md)
 - [Contributing and Git workflow](CONTRIBUTING.md)
 - [Security and privacy policy](SECURITY.md)
+
+## Project structure
+
+- `frontend/` — planned web application, organized into app shell, components,
+  feature UI, API services, hooks, types, and utilities.
+- `backend/` — planned API, organized by domain modules such as wallets,
+  allowances, transactions, and goals.
+- `packages/finance-core/` — shared pure finance calculations and their tests.
+- `database/` — database design, migrations, and seed data.
+- `docs/` — architecture, requirements, roadmap, and design decisions.
 
 ## Proposed technology stack
 
